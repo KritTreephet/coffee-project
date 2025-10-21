@@ -1,0 +1,272 @@
+/* --- 1. การตั้งค่าโดยรวม (Global Settings) --- */
+:root {
+    --primary-color: #007bff; /* สีฟ้า (เหมือนในตัวอย่าง) */
+    --light-gray: #f8f9fa;     /* สีเทาอ่อน (พื้นหลัง) */
+    --dark-text: #343a40;      /* สีตัวหนังสือเข้ม */
+    --light-text: #6c757d;     /* สีตัวหนังสือจาง */
+    --white: #ffffff;          /* สีขาว */
+    --border-color: #dee2e6;   /* สีเส้นขอบ */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* เงา */
+    --border-radius: 12px;     /* ความโค้งของขอบ */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Kanit',-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--light-gray);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+/* --- 2. ส่วนหัว (Header) --- */
+header {
+    background: var(--white);
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* --- 3. เลย์เอาต์หลัก (Main Layout) [สำคัญ] --- */
+main {
+    display: grid;
+    /* เราจะแบ่งเป็น 2 คอลัมน์ */
+    grid-template-columns: 1fr 1fr;
+    /* กำหนดพื้นที่ของแต่ละส่วน */
+    grid-template-areas:
+        "form calc"
+        "queue queue"; /* ให้ส่วนคิว (queue) กว้างเต็ม 2 คอลัมน์ */
+    gap: 24px;
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+/* --- 4. การ์ด (Card Style) --- */
+/* เราจะใช้ <section> เดิมของเราให้กลายเป็นการ์ด */
+section {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+}
+
+section h2 {
+    color: var(--dark-text);
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* --- 5. จัดพื้นที่ตามที่เราออกแบบไว้ (CSS Grid Areas) --- */
+#booking {
+    grid-area: form; /* ฟอร์มบันทึกคิว */
+}
+
+#menu-calc {
+    grid-area: calc; /* เครื่องคิดเลข */
+}
+
+#queue-list {
+    grid-area: queue; /* รายการคิว */
+}
+
+/* --- 6. สไตล์ปุ่ม (Buttons) --- */
+button, .complete-btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ปุ่มหลัก (บันทึกคิว, คำนวณ) */
+button[type="submit"],
+#calculateBtn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    width: 100%; /* ทำให้ปุ่มเต็มความกว้างการ์ด */
+}
+
+button[type="submit"]:hover,
+#calculateBtn:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 8px rgba(0,123,255,0.2);
+}
+
+/* --- 7. สไตล์ฟอร์ม (Inputs) --- */
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--light-text);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="time"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="time"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus {
+    outline: 0;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+}
+
+/* --- 8. สไตล์ส่วนเมนู (Calculator Menu) --- */
+.menu-item {
+    display: block;
+    margin-bottom: 12px;
+}
+.menu-item input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.1); /* ขยาย checkbox ให้ใหญ่ขึ้นเล็กน้อย */
+}
+.total-price {
+    margin-top: 20px;
+    text-align: right;
+}
+.total-price h3 {
+    font-size: 1.5rem;
+    color: var(--dark-text);
+}
+.total-price span {
+    color: var(--primary-color);
+}
+
+/* --- 9. สไตล์การ์ดคิว (Queue Card Items) --- */
+#bookingListContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* แสดงหลายคอลัมน์ */
+    gap: 16px;
+}
+
+.booking-card {
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 8px;
+    background: #fafcff; /* สีฟ้าจางๆ */
+    border-left: 5px solid var(--primary-color); /* เปลี่ยนจากสีน้ำตาลเป็นสีฟ้า */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+.booking-card h3 {
+    margin: 0 0 10px 0;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+.booking-card p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+}
+
+/* ปุ่มเสร็จสิ้น (ลบ) */
+.complete-btn {
+    background-color: #dc3545; /* สีแดง (สำหรับลบ) */
+    color: var(--white);
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    width: 100%;
+}
+.complete-btn:hover {
+    background-color: #c82333;
+}
+
+/* --- 10. การปรับแต่งสำหรับมือถือ (Responsive) --- */
+@media (max-width: 768px) {
+    main {
+        /* ในมือถือ ให้กลับเป็น 1 คอลัมน์ */
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "form"
+            "calc"
+            "queue";
+        padding: 0 16px;
+        margin-top: 16px;
+    }
+
+    header {
+        padding: 1rem;
+    }
+
+    section {
+        padding: 16px;
+    }
+    
+    #bookingListContainer {
+        grid-template-columns: 1fr; /* คิวเรียง 1 คอลัมน์ในมือถือ */
+    }
+}
+
+
+/* --- สไตล์สำหรับช่องกรอกเวลา (Hour/Minute) --- */
+
+.time-inputs {
+    display: flex; /* 1. สั่งให้ของข้างใน (input, span) เรียงแนวนอน */
+    align-items: center; /* 2. จัดให้ตัว : อยู่ตรงกลางแนวตั้ง */
+    gap: 10px; /* 3. เว้นช่องว่างระหว่าง input กับ : */
+}
+
+.time-inputs span {
+    font-size: 1.5rem;
+    color: var(--light-text);
+    padding-bottom: 2px; /* ขยับ : ลงเล็กน้อย */
+}
+
+/* 5. [สำคัญ] เราต้องบังคับ input ที่อยู่ใน .time-inputs 
+      ไม่ให้มี margin-bottom (เพราะเรากำหนดที่ .time-inputs แล้ว) */
+.time-inputs input[type="number"] {
+    margin-bottom: 0;
+    text-align: center; /* ทำให้ตัวเลขอยู่ตรงกลาง */
+}
+
+/* --- 11. (ใหม่) สไตล์ฟอร์มแบบ Grid --- */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 คอลัมน์เท่ากัน */
+    gap: 16px; /* ช่องว่างระหว่างช่อง */
+}
+
+/* กลุ่มของ Label + Input */
+.form-group {
+    /* เราย้าย margin-bottom มาไว้ที่นี่แทน */
+    margin-bottom: 16px;
+}
+
+/* --- 12. (ใหม่) ปรับแก้สำหรับมือถือ --- */
+
+@media (max-width: 500px) {
+    /* ถ้าจอมือถือเล็ก (น้อยกว่า 500px) */
+    .form-grid {
+        grid-template-columns: 1fr; /* ให้กลับเป็น 1 คอลัมน์ */
+        gap: 0; /* ไม่ต้องมีช่องว่างด้านข้าง */
+    }
+}

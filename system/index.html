@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - จัดการคิวร้านกาแฟ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ระบบจัดการคิว (สำหรับ Admin)</h1>
+    </header>
+
+    <main>
+        <section id="menu-calc">
+            <h2>เครื่องคำนวณราคา</h2>
+            <div class="menu-item">
+                <input type="checkbox" id="espresso" name="item" value="50">
+                <label for="espresso">เอสเปรสโซ่ (50 บาท)</label>
+            </div>
+            <div class="menu-item">
+                <input type="checkbox" id="latte" name="item" value="60">
+                <label for="latte">ลาเต้ (60 บาท)</label>
+            </div>
+            <div class="menu-item">
+                <input type="checkbox" id="cappuccino" name="item" value="60">
+                <label for="cappuccino">คาปูชิโน่ (60 บาท)</label>
+            </div>
+            <div class="menu-item">
+                <input type="checkbox" id="mocha" name="item" value="65">
+                <label for="mocha">มอคค่า (65 บาท)</label>
+            </div>
+            
+            <button id="calculateBtn">คำนวณราคา</button>
+            
+            <div class="total-price">
+                <h3>ราคารวม: <span id="totalPrice">0</span> บาท</h3>
+                <p>(ใช้ราคานี้กรอกในฟอร์มด้านล่าง)</p>
+            </div>
+        </section>
+        <form id="bookingForm">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">ชื่อลูกค้า:</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทรศัพท์:</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">วันที่มารับ:</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>เวลาที่จะมารับ:</label>
+                            <div class="time-inputs">
+                                <input type="number" id="time_hour" min="0" max="23" placeholder="ชั่วโมง (HH)" required>
+                                <span>:</span>
+                                <input type="number" id="time_minute" min="0" max="59" placeholder="นาที (MM)" required>
+                            </div>
+                        </div>
+                    </div> <div class="form-group">
+                        <label for="total">ราคารวม (ที่คำนวณได้):</label>
+                        <input type="number" id="total" required>
+                    </div>
+                    
+                    <button type="submit">บันทึกคิว</button>
+        </form>
+        <section id="queue-list">
+            <h2>รายการคิว (เรียงตามเวลา)</h2>
+            <div id="bookingListContainer">
+                <p>ยังไม่มีรายการคิวที่บันทึกไว้</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
